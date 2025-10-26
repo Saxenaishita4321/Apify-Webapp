@@ -19,7 +19,8 @@ const APIFY_API_BASE = 'https://api.apify.com/v2';
 
 // Helper function to make authenticated requests to Apify API  apiKey,
 const makeApifyRequest = async (endpoint, method = 'GET', data = null) => {
-     const apiKey = process.env.APIFY_API_KEY;
+    //  const apiKey = process.env.APIFY_API_KEY;
+    const { apiKey } = req.body;
   try {
     const config = {
       method,
@@ -88,7 +89,9 @@ app.post("/api", async (req, res) => {
 // Route to verify API key and get user info
 app.post('/api/verify-key', async (req, res) => {
   try {
-    const { apiKey } = req.body.apikey;
+    //const { apiKey } = req.body.apikey;
+    const { apiKey } = req.body;
+
     
     if (!apiKey) {
       return res.status(400).json({ error: 'API key is required' });
@@ -113,7 +116,8 @@ app.post('/api/verify-key', async (req, res) => {
 // Route to get user's actors
 app.post('/api/actors', async (req, res) => {
   try {
-    const { apiKey } = req.body.apikey;
+    //const { apiKey } = req.body.apikey;
+    const { apiKey } = req.body;
     
     if (!apiKey) {
       return res.status(400).json({ error: 'API key is required' });
@@ -332,7 +336,8 @@ app.post('/api/actors/:actorId/run', async (req, res) => {
 // Route to run a generic HTTP request actor with dynamic input schema
 app.post('/api/run-generic-actor', async (req, res) => {
   try {
-    const { apiKey, url, method = 'GET', body, contentType } = req.body.apiKey;
+    const { apiKey, url, method = 'GET', body, contentType } = req.body;
+    //const { apiKey, url, method = 'GET', body, contentType } = req.body.apiKey;
 
     if (!apiKey) {
       return res.status(400).json({ error: 'API key is required' });
@@ -423,7 +428,7 @@ app.post('/api/run-generic-actor', async (req, res) => {
 app.post('/api/debug/actor/:actorId', async (req, res) => {
   try {
     const { actorId } = req.params;
-    const { apiKey } = req.body.apikey;
+    const { apiKey } = req.body;
     
     if (!apiKey) {
       return res.status(400).json({ error: 'API key is required' });
@@ -452,7 +457,7 @@ app.get('/api/health', (req, res) => {
 // Test endpoint for URL validation
 app.post('/api/test-url', async (req, res) => {
   try {
-    const { url } = req.body.apiKey;
+    const { url } = req.body;
     
     if (!url) {
       return res.status(400).json({ error: 'URL is required' });
